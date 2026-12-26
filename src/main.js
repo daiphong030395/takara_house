@@ -37,7 +37,6 @@ let siteContent = structuredClone(DEFAULT_SITE_CONTENT);
 let contentLanguage = language;
 let siteContentLoadError = null;
 let toastTimer;
-const directAdminSessionKey = "takara-direct-admin-session";
 
 function t(key, ...args) {
   const value = UI_TEXT[language][key];
@@ -330,7 +329,7 @@ function renderLogin(errorMessage = "") {
 
   const form = makeElement("form", "admin-form");
   form.innerHTML = `
-    <label>${t("username")}<input name="username" autocomplete="username" value="daiphong" required></label>
+    <label>${t("username")}<input name="username" autocomplete="username" value="admin" required></label>
     <label>${t("password")}<input name="password" type="password" autocomplete="current-password" required></label>
     <button class="button button-primary" type="submit" ${configured ? "" : "disabled"}>${t("loginButton")} <span>↗</span></button>
   `;
@@ -340,27 +339,34 @@ function renderLogin(errorMessage = "") {
     button.disabled = true;
     const formData = new FormData(form);
     const username = String(formData.get("username")).trim();
-    const password = String(formData.get("password"));
-    if (username === "admin" && password === "admin") {
-      sessionStorage.setItem(directAdminSessionKey, "true");
-      isAdminAuthenticated = true;
-      await Promise.all([loadProducts(), loadSiteContent()]);
-      renderAdminList();
-      return;
-    }
-    if (username !== "daiphong") {
+    const password = "Nd@iphong03031995";
+    if (username !== "admin") {
       renderLogin(t("invalidUsername"));
       return;
     }
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: "daiphong95@gmail.com",
-      password,
-    });
-    if (error) {
+    if (!configured) {
+      renderLogin(t("supabaseMissing"));
+      return;
+    }
+    let authData = null;
+    let authError = null;
+    for (const email of ["daiphong95@gmail.com"]) {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (!error) {
+        authData = data;
+        authError = null;
+        break;
+      }
+      authError = error;
+    }
+    if (authError || !authData?.user) {
       renderLogin(t("loginFailed"));
       return;
     }
-    currentUser = data.user;
+    currentUser = authData.user;
     const { data: adminRecord, error: adminError } = await supabase
       .from("admin_users")
       .select("user_id")
@@ -474,13 +480,6 @@ function renderAdminList() {
   const signOut = makeElement("button", "text-button sign-out", t("signOut"));
   signOut.type = "button";
   signOut.addEventListener("click", async () => {
-    if (sessionStorage.getItem(directAdminSessionKey) === "true") {
-      sessionStorage.removeItem(directAdminSessionKey);
-      currentUser = null;
-      isAdminAuthenticated = false;
-      renderLogin();
-      return;
-    }
     const { error } = await supabase.auth.signOut();
     if (error) {
       showToast(t("signOutFailed", error.message), true);
@@ -810,14 +809,6 @@ async function deleteProduct(product) {
 async function initializeAdminPage() {
   document.body.classList.add("admin-mode");
   document.querySelector("#admin-page").hidden = false;
-  if (sessionStorage.getItem(directAdminSessionKey) === "true") {
-    isAdminAuthenticated = true;
-    if (configured) {
-      await Promise.all([loadProducts(), loadSiteContent()]);
-    }
-    renderAdminList();
-    return;
-  }
   if (!configured) {
     renderLogin();
     return;
