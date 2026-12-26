@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-
 :root {
   font-family: 'DM Sans', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Helvetica Neue', sans-serif;
   color: #24211e;
@@ -16,9 +14,106 @@
   --paper: #fbfaf8;
 }
 
+html[lang="vi"] body,
+html[lang="vi"] button,
+html[lang="vi"] input,
+html[lang="vi"] textarea,
+html[lang="vi"] select {
+  font-family: "Times New Roman", Times, serif;
+}
+
+html[lang="ja"] body,
+html[lang="ja"] button,
+html[lang="ja"] input,
+html[lang="ja"] textarea,
+html[lang="ja"] select {
+  font-family: "Meiryo UI", Meiryo, "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+html[lang="vi"] h1,
+html[lang="vi"] h2,
+html[lang="vi"] h3,
+html[lang="vi"] .brand-copy strong,
+html[lang="vi"] .admin-brand,
+html[lang="vi"] .footer-brand,
+html[lang="vi"] .product-name,
+html[lang="vi"] .stock-value,
+html[lang="vi"] .empty-state h3,
+html[lang="vi"] .admin-login h1,
+html[lang="vi"] .admin-heading h1,
+html[lang="vi"] .admin-product-info strong {
+  font-family: "Times New Roman", Times, serif;
+}
+
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3,
+html[lang="ja"] .brand-copy strong,
+html[lang="ja"] .admin-brand,
+html[lang="ja"] .footer-brand,
+html[lang="ja"] .product-name,
+html[lang="ja"] .stock-value,
+html[lang="ja"] .empty-state h3,
+html[lang="ja"] .admin-login h1,
+html[lang="ja"] .admin-heading h1,
+html[lang="ja"] .admin-product-info strong {
+  font-family: "Meiryo UI", Meiryo, "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+body { font-size: 14px; }
+.announcement,
+.brand-copy small,
+.admin-brand small,
+.eyebrow,
+.hero-index,
+.hero-caption,
+.trust-strip small,
+.product-kicker,
+.stock-label,
+.product-model,
+.image-count,
+.empty-state p,
+.catalog-intro,
+.result-count,
+.notice,
+.site-footer,
+.admin-link,
+.admin-subtitle,
+.admin-form label,
+.admin-toolbar,
+.text-button,
+.admin-empty,
+.admin-product-info small,
+.image-uploader small,
+.copy-language-tab,
+.toast {
+  font-size: 12px;
+}
+
+.main-nav,
+.language-toggle,
+.header-contact,
+.hero-description,
+.button,
+.hero-note,
+.trust-strip strong,
+.search-box input,
+.product-name,
+.product-facebook,
+.text-link,
+.contact-actions p,
+.facebook-link,
+.admin-form input:not([type=file]),
+.admin-form textarea,
+.admin-heading h1,
+.admin-login h1,
+.admin-quantity {
+  font-size: 14px;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; font-size: 15px; }
+body { margin: 0; min-width: 0; font-size: 16px; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -266,7 +361,7 @@ body.admin-mode > .site-footer { display: none; }
   .contact-actions { width: 100%; }
   .contact-actions p { max-width: 350px; font-size: 13px; }
   .facebook-link { margin-left: 11px; }
-  .banner-seal { right: -3%; bottom: -95px; font-size: 240px; }
+  .banner-seal { display: none; }
   .site-footer { min-height: 120px; padding: 19px 20px; flex-wrap: wrap; }
   .site-footer > span { order: 3; width: 100%; font-size: 10px; }
   .footer-brand { font-size: 10px; }
@@ -290,6 +385,156 @@ body.admin-mode > .site-footer { display: none; }
   .image-uploader { align-items: flex-start; flex-direction: column; }
 }
 
+@media (max-width: 360px) {
+  .announcement { padding: 0 12px; }
+  .announcement span:last-child { display: none; }
+  .site-header { height: 66px; padding: 0 12px; }
+  .brand { min-width: 0; }
+  .brand img { width: 36px; height: 36px; }
+  .brand-copy strong { font-size: 12px; }
+  .brand-copy small { max-width: 150px; font-size: 7px; }
+  .header-actions { gap: 4px; }
+  .language-toggle { min-height: 34px; padding: 0 6px; }
+  .header-contact { max-width: 80px; padding: 9px 6px; font-size: 10px; text-align: center; }
+  .hero { min-height: 620px; padding: 44px 18px 270px; }
+  .hero h1 { font-size: 38px; }
+  .hero-description { font-size: 14px; line-height: 1.7; }
+  .hero-art { bottom: 28px; width: 250px; }
+  .section-wrap { padding-right: 14px; padding-left: 14px; }
+  .section-heading h2, .contact-banner h2 { font-size: 29px; }
+  .trust-strip { padding-right: 14px; padding-left: 14px; }
+  .product-actions { align-items: stretch; flex-direction: column; }
+  .product-contact, .product-facebook { width: 100%; min-height: 42px; text-align: center; }
+  .product-facebook { display: inline-flex; align-items: center; justify-content: center; }
+  .contact-banner { padding-right: 18px; padding-left: 18px; }
+  .facebook-link { margin: 10px 0 0; }
+  .banner-seal { display: none; }
+  .admin-page-header { padding: 0 12px; }
+  .admin-page-header .admin-brand { max-width: 145px; }
+  .admin-home-link { max-width: 75px; text-align: right; }
+  .admin-login, .admin-dashboard, .admin-product-editor { padding-right: 14px; padding-left: 14px; }
+  .admin-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .admin-toolbar-actions { width: 100%; justify-content: space-between; }
+  .admin-product-row { grid-template-columns: 40px minmax(0,1fr); }
+  .admin-quantity { display: none; }
+  .admin-row-actions { grid-column: 1 / 3; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Natural reading rhythm without overly wide letter spacing. */
+.announcement,
+.announcement span:last-child,
+.brand-copy strong,
+.brand-copy small,
+.eyebrow,
+.hero h1,
+.section-heading h2,
+.contact-banner h2,
+.hero-stamp small,
+.hero-caption,
+.hero-index,
+.product-kicker,
+.product-placeholder small,
+.stock-label,
+.image-count,
+.footer-brand,
+.admin-brand,
+.admin-brand small,
+.product-name,
+.product-model,
+.product-kicker,
+.admin-product-info strong,
+.admin-product-info small {
+  letter-spacing: 0;
+}
+
+body,
+p,
+small,
+strong,
+label,
+button,
+input,
+textarea,
+a {
+  line-height: 1.5;
+}
+
+.hero h1,
+.section-heading h2,
+.contact-banner h2,
+.admin-login h1,
+.admin-heading h1,
+.empty-state h3 {
+  line-height: 1.25;
+}
+
+.hero-description,
+.contact-actions p,
+.catalog-intro,
+.admin-subtitle,
+.empty-state p,
+.trust-strip small {
+  line-height: 1.65;
+}
+
+/* Unified text scale: 12px for labels and 14px for readable content. */
+body,
+button,
+input,
+textarea,
+select {
+  font-size: 14px;
+}
+
+.announcement,
+.brand-copy small,
+.admin-brand small,
+.eyebrow,
+.hero-index,
+.hero-caption,
+.trust-number,
+.trust-strip small,
+.product-kicker,
+.product-model,
+.stock-label,
+.image-count,
+.catalog-intro,
+.result-count,
+.notice,
+.admin-link,
+.admin-subtitle,
+.admin-form label,
+.admin-toolbar,
+.text-button,
+.admin-empty,
+.admin-product-info small,
+.image-uploader strong,
+.image-uploader small,
+.copy-language-tab,
+.toast,
+.site-footer {
+  font-size: 12px;
+}
+
+.main-nav,
+.language-toggle,
+.header-contact,
+.hero-description,
+.button,
+.hero-note,
+.trust-strip strong,
+.search-box input,
+.product-name,
+.product-facebook,
+.text-link,
+.contact-actions p,
+.facebook-link,
+.admin-form input:not([type=file]),
+.admin-form textarea,
+.admin-quantity {
+  font-size: 14px;
 }
