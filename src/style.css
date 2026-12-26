@@ -234,7 +234,22 @@ button:disabled { cursor: wait; opacity: .62; }
 .footer-brand { display: flex; align-items: center; gap: 8px; color: #ead9b4; font-family: 'Playfair Display', Georgia, serif; letter-spacing: .1em; }
 .footer-brand img { width: 31px; height: 31px; object-fit: cover; border-radius: 50%; }
 .footer-divider { padding: 0 7px; color: var(--gold); }
-.admin-link { border: 0; background: transparent; color: #b7ab9a; font-size: 12px; }
+.header-admin {
+    min-height: 39px;
+    padding: 0 12px;
+    border: 1px solid #d5c6a9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .header-admin:hover { background: #faf7ef; }
+
+  .admin-link { border: 0; background: transparent; color: #b7ab9a; font-size: 12px; }
 
 .admin-page[hidden] { display: none; }
 body.admin-mode > .announcement,
@@ -329,9 +344,10 @@ body.admin-mode > .site-footer { display: none; }
   .brand-copy strong { font-size: 13px; }
   .brand-copy small { font-size: 8px; }
   .main-nav { display: none; }
-  .header-actions { gap: 6px; }
-  .language-toggle { min-height: 35px; padding: 0 8px; font-size: 11px; }
-  .header-contact { padding: 10px 8px; font-size: 11px; }
+  .header-actions { gap: 5px; }
+  .language-toggle { min-height: 35px; padding: 0 8px; font-size: 12px; }
+  .header-admin { min-height: 35px; padding: 0 8px; font-size: 12px; }
+  .header-contact { display: none; }
   .hero { min-height: 660px; padding: 53px 24px 300px; align-items: flex-start; }
   .hero-copy { width: 100%; }
   .hero h1 { font-size: clamp(42px, 12vw, 57px); }
@@ -394,8 +410,8 @@ body.admin-mode > .site-footer { display: none; }
   .brand-copy strong { font-size: 12px; }
   .brand-copy small { max-width: 150px; font-size: 7px; }
   .header-actions { gap: 4px; }
-  .language-toggle { min-height: 34px; padding: 0 6px; }
-  .header-contact { max-width: 80px; padding: 9px 6px; font-size: 10px; text-align: center; }
+  .language-toggle { min-height: 34px; padding: 0 5px; font-size: 12px; }
+  .header-admin { min-height: 34px; max-width: 92px; padding: 0 5px; font-size: 12px; text-align: center; }
   .hero { min-height: 620px; padding: 44px 18px 270px; }
   .hero h1 { font-size: 38px; }
   .hero-description { font-size: 14px; line-height: 1.7; }
