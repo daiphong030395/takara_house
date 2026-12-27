@@ -18,6 +18,23 @@ alter table public.products add column if not exists price numeric(12,0) not nul
 alter table public.products drop constraint if exists products_price_check;
 alter table public.products add constraint products_price_check check (price >= 0);
 
+-- Optional test data. Remove or change this block before production use.
+insert into public.products (name, manufacturer, model, category, price, quantity, images)
+select * from (
+  values
+    ('iPhone 13', 'Apple', 'A2633', 'Điện thoại', 12500000::numeric(12,0), 8, '{}'::text[]),
+    ('Canon i-SENSYS', 'Canon', 'LBP6030', 'Máy in', 3800000::numeric(12,0), 5, '{}'::text[]),
+    ('Dell Latitude', 'Dell', '5420', 'Máy tính', 15900000::numeric(12,0), 3, '{}'::text[]),
+    ('iPad Air', 'Apple', 'M1', 'Máy tính bảng', 14200000::numeric(12,0), 6, '{}'::text[]),
+    ('Sony WH-1000XM4', 'Sony', 'XM4', 'Thiết bị âm thanh', 6200000::numeric(12,0), 4, '{}'::text[])
+) as test_products(name, manufacturer, model, category, price, quantity, images)
+where not exists (
+  select 1
+  from public.products
+  where public.products.name = test_products.name
+    and public.products.model = test_products.model
+);
+
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
