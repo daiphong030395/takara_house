@@ -16,7 +16,7 @@ Nếu kết quả thấp hơn `v22.12.0` (ví dụ `v12.22.12`), Vite sẽ dừn
 
 Kiểm tra `node -v` và `which node` để chắc terminal đang dùng Node.js mới; sau đó tại thư mục dự án chạy `npm install` và `npm run dev`.
 
-1. Tạo project Supabase và chạy toàn bộ `supabase/schema.sql` trong SQL Editor.
+1. Tạo project Supabase và chạy toàn bộ `supabase/schema.sql` trong SQL Editor. Nếu database đã tồn tại, chạy lại toàn bộ file để thêm các cột `category` và `price` cho bảng `products`.
 2. Tạo file `.env.local` từ `.env.example`, điền Project URL và anon/public key trong Supabase **Project Settings → API**.
 3. Trong Supabase **Authentication → Providers → Email**, bật đăng nhập email/password và tắt xác nhận email nếu dùng bí danh `daiphong@example.com`.
 4. Tạo user Auth với email `daiphong@example.com` và mật khẩu mạnh. Tài khoản dùng tên đăng nhập `daiphong` trên website.

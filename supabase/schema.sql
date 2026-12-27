@@ -5,11 +5,18 @@ create table if not exists public.products (
   name text not null check (char_length(trim(name)) > 0),
   manufacturer text not null default '',
   model text not null default '',
+  category text not null default 'Khác',
+  price numeric(12,0) not null default 0 check (price >= 0),
   quantity integer not null default 0 check (quantity >= 0),
   images text[] not null default '{}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.products add column if not exists category text not null default 'Khác';
+alter table public.products add column if not exists price numeric(12,0) not null default 0;
+alter table public.products drop constraint if exists products_price_check;
+alter table public.products add constraint products_price_check check (price >= 0);
 
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,

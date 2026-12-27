@@ -23,6 +23,7 @@ const emptyState = document.querySelector("#empty-state");
 const connectionNotice = document.querySelector("#connection-notice");
 const resultCount = document.querySelector("#result-count");
 const searchInput = document.querySelector("#product-search");
+const categoryFilter = document.querySelector("#category-filter");
 const adminContent = document.querySelector("#admin-content");
 const toast = document.querySelector("#toast");
 const isAdminPage =
@@ -90,6 +91,18 @@ function applyLanguage() {
   setText("catalog-intro", siteContent[language].catalogIntro);
   searchInput.placeholder = t("searchPlaceholder");
   searchInput.setAttribute("aria-label", t("searchLabel"));
+  setText("category-filter-label", t("categoryLabel"));
+  categoryFilter?.setAttribute("aria-label", t("categoryLabel"));
+  if (categoryFilter) {
+    categoryFilter.options[0].textContent =
+      language === "ja" ? "すべてのカテゴリー" : "Tất cả danh mục";
+    categoryFilter.options[1].textContent = t("categoryPhone");
+    categoryFilter.options[2].textContent = t("categoryComputer");
+    categoryFilter.options[3].textContent = t("categoryPrinter");
+    categoryFilter.options[4].textContent = t("categoryTablet");
+    categoryFilter.options[5].textContent = t("categoryAudio");
+    categoryFilter.options[6].textContent = t("categoryOther");
+  }
   setText("contact-kicker", siteContent[language].contactKicker);
   setText("contact-title", siteContent[language].contactTitle);
   setText("contact-title-accent", siteContent[language].contactTitleAccent);
@@ -141,14 +154,31 @@ function makeElement(tag, className, text) {
   return element;
 }
 
+function formatPrice(value) {
+  const price = Number(value) || 0;
+  return new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+    maximumFractionDigits: 0,
+  }).format(price);
+}
+
 function renderProducts() {
   const query = searchInput.value.trim().toLocaleLowerCase("vi");
-  const matches = products.filter((product) =>
-    [product.name, product.manufacturer, product.model]
+  const category = categoryFilter?.value || "";
+  const matches = products.filter((product) => {
+    const matchesQuery = [
+      product.name,
+      product.manufacturer,
+      product.model,
+      product.category,
+    ]
       .join(" ")
       .toLocaleLowerCase("vi")
-      .includes(query),
-  );
+      .includes(query);
+    const matchesCategory = !category || product.category === category;
+    return matchesQuery && matchesCategory;
+  });
 
   grid.replaceChildren();
   emptyState.hidden = matches.length > 0;
@@ -219,13 +249,22 @@ function renderProducts() {
     }
 
     const body = makeElement("div", "product-body");
-    const category = makeElement(
+    const manufacturer = makeElement(
       "p",
       "product-kicker",
       product.manufacturer || "TAKARA HOUSE",
     );
     const name = makeElement("h3", "product-name", product.name);
     const model = makeElement("p", "product-model", t("model", product.model));
+    const categoryPrice = makeElement("div", "product-category-price");
+    categoryPrice.append(
+      makeElement(
+        "span",
+        "product-category",
+        product.category || t("categoryOther"),
+      ),
+      makeElement("strong", "product-price", formatPrice(product.price)),
+    );
     const details = makeElement("div", "product-details");
     details.append(
       makeElement("span", "stock-label", t("stock")),
@@ -244,7 +283,7 @@ function renderProducts() {
     facebook.target = "_blank";
     facebook.rel = "noopener noreferrer";
     actions.append(call, facebook);
-    body.append(category, name, model, details, actions);
+    body.append(manufacturer, name, model, categoryPrice, details, actions);
     card.append(media, body);
     grid.append(card);
   }
@@ -259,10 +298,18 @@ async function loadProducts() {
     }
     return;
   }
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from("products")
-    .select("id, name, manufacturer, model, quantity, images")
+    .select("id, name, manufacturer, model, category, price, quantity, images")
     .order("created_at", { ascending: false });
+  if (error && /category|price/.test(error.message || "")) {
+    const legacy = await supabase
+      .from("products")
+      .select("id, name, manufacturer, model, quantity, images")
+      .order("created_at", { ascending: false });
+    data = legacy.data;
+    error = legacy.error;
+  }
   if (error) {
     if (isAdminPage) {
       showToast(t("loadProductsFailed", error.message), true);
@@ -451,7 +498,7 @@ function renderAdminList() {
       makeElement(
         "small",
         "",
-        `${product.manufacturer || t("manufacturerMissing")} · ${product.model || t("modelMissing")}`,
+        `${product.manufacturer || t("manufacturerMissing")} · ${product.model || t("modelMissing")} · ${product.category || t("categoryOther")} · ${formatPrice(product.price)}`,
       ),
     );
     const qty = makeElement(
@@ -517,6 +564,17 @@ function renderProductForm(product = null) {
       <label>${t("manufacturer")}<input name="manufacturer" maxlength="120"></label>
       <label>${t("productModel")}<input name="model" maxlength="120"></label>
     </div>
+    <div class="form-pair">
+      <label>${t("categoryLabel")}<select name="category" required>
+        <option value="Điện thoại">${t("categoryPhone")}</option>
+        <option value="Máy tính">${t("categoryComputer")}</option>
+        <option value="Máy in">${t("categoryPrinter")}</option>
+        <option value="Máy tính bảng">${t("categoryTablet")}</option>
+        <option value="Thiết bị âm thanh">${t("categoryAudio")}</option>
+        <option value="Khác">${t("categoryOther")}</option>
+      </select></label>
+      <label>${t("priceLabel")}<input name="price" type="number" min="0" max="999999999999" step="1000" value="0" required></label>
+    </div>
     <label>${t("quantityLabel")}<input name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label>
     <div class="image-uploader">
       <div><strong>${t("productImages")}</strong><small>${t("imageRules")}</small></div>
@@ -528,6 +586,8 @@ function renderProductForm(product = null) {
   form.elements.name.value = product?.name || "";
   form.elements.manufacturer.value = product?.manufacturer || "";
   form.elements.model.value = product?.model || "";
+  form.elements.category.value = product?.category || "Khác";
+  form.elements.price.value = product?.price ?? 0;
   form.elements.quantity.value = product?.quantity ?? 0;
   form.querySelector(".cancel-edit").addEventListener("click", renderAdminList);
 
@@ -623,6 +683,8 @@ function renderProductForm(product = null) {
         name: form.elements.name.value.trim(),
         manufacturer: form.elements.manufacturer.value.trim(),
         model: form.elements.model.value.trim(),
+        category: form.elements.category.value,
+        price: Number(form.elements.price.value),
         quantity: Number(form.elements.quantity.value),
         images: imageUrls,
       };
@@ -866,6 +928,7 @@ if (isAdminPage) {
   initializeAdminPage();
 } else {
   searchInput.addEventListener("input", renderProducts);
+  categoryFilter?.addEventListener("change", renderProducts);
   if (configured) {
     applyLanguage();
     Promise.all([loadProducts(), loadSiteContent()]);
